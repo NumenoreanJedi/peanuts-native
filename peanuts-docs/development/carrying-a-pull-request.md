@@ -77,3 +77,9 @@ push as above.
   in the pull request where it should go.
 - Dev tools moved from `packer/` to `tools/` after the layout move, and the tool does not know that move. A branch that edits one of
   them gets a conflict that names the file: make your change in the file under `tools/` and remove the one under `packer/`.
+- The shader container readers `packer/ssr_<name>.py` moved to `packer/formats/` after the layout move too. A branch that edits one
+  gets a conflict that names it: make your change in the file under `packer/formats/` and remove the one under `packer/`. A new reader
+  added at the old place still works, and the split prints a line saying to move it.
+- Engine C code was renamed after the layout move, away from the old Metal names: `nvn_mtl.h` is now `nvn_gpu.h` and the `mtl_*` functions are `gpb_*` (#3446). A branch
+  that still uses the old names fails to compile or link. Run `python3 scripts/nvn_rename.py --check` in your branch to list the files it
+  would change, then `python3 scripts/nvn_rename.py` to rewrite them, and commit the result.

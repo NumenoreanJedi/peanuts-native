@@ -1,4 +1,5 @@
 # Is This Seat Taken? (`0100B1F023E08000`)
+<!-- games table row: sdk=19.3.9 | engine=Unity 2022.3.58f1 IL2CPP -->
 
 Update 1.0.1 (v65536) over the base game, SDK 19.3.9, NVN. Unity 2022.3.58f1 (IL2CPP), with FMOD; modules `main`, `subsdk0` (NintendoSDK_movie) and `sdk`. It was made from the survey with `games/profile_guess.py`, with no Mac build. Only this update is registered; it holds the whole RomFS.
 
@@ -27,7 +28,7 @@ Run on Android only from this profile ([Tested on Android](#tested-on-android)).
 
 ## Tested on Android
 
-The test app with this profile only (`-PnxGames=0100B1F023E08000`), the pack made on a Mac from the `.nup` of the base and the update; the build IDs are the `build` row's (`main` `a9510b25…`, `subsdk0` `e2970aa6…`, `sdk` `d83a56a5…`). Of what a readiness row could ask for, it needs shader draw parameters (1,275 vertex modules), geometry shaders (1 module) and storage image write without format (2 modules) (`packer/library_caps.py` on the v65536 Android library, 2,592 modules); no module uses more than Vulkan's minimum shared memory.
+The test app with this profile only (`-PnxGames=0100B1F023E08000`), the pack made on a Mac from the `.nup` of the base and the update; the build IDs are the `build` row's (`main` `a9510b25…`, `subsdk0` `e2970aa6…`, `sdk` `d83a56a5…`). Of what a readiness row could ask for, it needs shader draw parameters (1,275 vertex modules), geometry shaders (1 module) and storage image write without format (2 modules) (`tools/library_caps.py` on the v65536 Android library, 2,592 modules); no module uses more than Vulkan's minimum shared memory.
 
 | Device | Driver | Readiness | Result |
 |---|---|---|---|
@@ -65,4 +66,4 @@ The base game (`v0`) is not listed: the update is the package build and holds th
 - **Android, not checked.** The game past the first three Barcelona levels; a player's import and Prepare on the phone; the base game without the update; Turnip or Qualcomm's driver on any other device; phones with less than 11.0 GiB `totalMem`; a run killed by Android and resumed; the touchscreen and remapped controls; the other languages.
 - Mac and iPhone: not built or run from this profile.
 
-On the release list from 0.2.0 (`release/release-titles.txt`, so in the default APK). <!-- PEANUTS: on the 0.2.0 release list -->
+On the release list from 0.2.0 (`release/release-titles.txt`, so in the default APK). <!-- on the 0.2.0 release list -->

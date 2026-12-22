@@ -1,5 +1,6 @@
-<!-- PEANUTS: a new profile, made in Peanuts from the NSP script's provisional one and run on Android only -->
+<!-- a new profile, made in Peanuts from the NSP script's provisional one and run on Android only -->
 # Broforce (`010060A00B53C000`)
+<!-- games table row: sdk=5.4.0 | engine=Unity 2017.4.7f1 IL2CPP, FMOD | comment=PEANUTS: a Peanuts profile, run on Android only -->
 
 Update 1.1.3167 (v327680) over the base game, SDK 5.4.0, on NVN. A Unity 2017.4.7f1 game (Free Lives; published by Devolver Digital), IL2CPP, with FMOD for audio. Modules `main`, `subsdk0` (NintendoSDK_movie) and `sdk`. The profile is the NSP script's provisional one with `mem_used` set ([What it needs](#what-it-needs)). Only this update is registered in the profile; the update holds the whole RomFS.
 
@@ -24,7 +25,7 @@ Not run on the Mac or an iPhone: everything below is from Android ([Tested on An
 
 ## Tested on Android
 
-The test app with this profile only (`-PnxGames=010060A00B53C000`), the pack made on a Mac from the `.nup` of the base and the update; the build IDs are the `build` row's (`main` `e6f75241…`, `subsdk0` `41097c43…`, `sdk` `26ffb122…`). Of what a readiness row could ask for, it needs shader draw parameters (380 vertex modules) (`packer/library_caps.py` on the v327680 Android library, 764 modules: 380 vertex, 372 pixel, 12 compute); 1 compute module uses subgroup ballot, shuffle and vote; no module uses more than Vulkan's minimum shared memory.
+The test app with this profile only (`-PnxGames=010060A00B53C000`), the pack made on a Mac from the `.nup` of the base and the update; the build IDs are the `build` row's (`main` `e6f75241…`, `subsdk0` `41097c43…`, `sdk` `26ffb122…`). Of what a readiness row could ask for, it needs shader draw parameters (380 vertex modules) (`tools/library_caps.py` on the v327680 Android library, 764 modules: 380 vertex, 372 pixel, 12 compute); 1 compute module uses subgroup ballot, shuffle and vote; no module uses more than Vulkan's minimum shared memory.
 
 | Device | Driver | Readiness | Result |
 |---|---|---|---|
@@ -39,7 +40,7 @@ Neither run has a `[RED]` line besides the Mac-only counters that are not on And
 
 **Fast Prepare.** [`shader_files.tsv`](shader_files.tsv) names the 15 of 35 RomFS files that hold shaders. On a Mac, a full split of 1.1.3167 (with `DM_SPLIT_FILES`) took 2.8 s and a targeted one (`DM_SPLIT_TARGETED=1`) 2.6 s; both found the same 764 shaders and wrote the same `shader_map.tsv`, `shader_facts.tsv`, `shader_pairs.tsv` and `pso_pairs.tsv`, byte for byte, and they are the profile's.
 
-On the release list from 0.1.10 (`release/release-titles.txt`, so in the default APK), with no readiness row. <!-- PEANUTS: on the 0.1.10 release list -->
+On the release list from 0.1.10 (`release/release-titles.txt`, so in the default APK), with no readiness row. <!-- on the 0.1.10 release list -->
 
 ## Open
 
