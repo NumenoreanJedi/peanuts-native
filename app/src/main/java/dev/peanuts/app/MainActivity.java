@@ -1544,8 +1544,8 @@ public final class MainActivity extends Activity {
                 packProblem(g, cut > 0 ? bad.substring(0, cut) : bad, cut > 0 ? bad.substring(cut + 2) : "", pickPack);
                 return;
             }
-            String rememberKey = Prefs.gameKey("untested_version_skip", g.titleId);
-            boolean remembered = Prefs.of(this).getBoolean(rememberKey, false);
+            String rememberKey = UntestedVersionSkip.preferenceKey(Game.key(g));
+            boolean remembered = rememberKey != null && Prefs.of(this).getBoolean(rememberKey, false);
 
             if (!remembered && !playAnyway.contains(g.gameDir)) {
                 dev.peanuts.ui.Sheet.Body box = new dev.peanuts.ui.Sheet.Body(this);
@@ -1553,22 +1553,22 @@ public final class MainActivity extends Activity {
                 box.add(Ui.details(this, b.detail + "\nPack: " + g.packDir), dev.peanuts.ui.Sheet.LABEL);
 
                 android.widget.CheckBox again = new android.widget.CheckBox(this);
-                again.setText("Don't show for this game again");
+                again.setText("Don't show for this game version again");
+                if (rememberKey == null) again.setEnabled(false);
                 box.group(again);
 
                 new dev.peanuts.ui.Sheet(this).setTitle("Untested game version")
                         .setView(box)
                         .setPositiveButton("Play anyway", (d, w) -> {
-                            if (again.isChecked())
-                                Prefs.of(this).edit().putBoolean(rememberKey, true).commit();
+                            if (again.isChecked() && rememberKey != null)
+                                Prefs.of(this).edit().putBoolean(rememberKey, true).apply();
                             playAnyway.add(g.gameDir);
                             launch(g);
                         })
                         .setNegativeButton("Cancel", null).show();
                 return;
             }
-            android.util.Log.w("nxnative", g.titleId + ": Play anyway: " + b.kind + ": " + b.detail);
-        }
+            android.util.Log.w("nxnative", g.titleId + ": Play anyway: " + b.kind + ": " + b.detail);        }
         // PEANUTS begin: an older app version's shaders that this version's tools upgrade in place (seconds, no game files: dev.peanuts.build.ShaderUpgradeUi)
         // are upgraded first, behind a short wait; then, or when there is nothing to upgrade or the upgrade cannot be made, the launch goes on as before
         if (dev.peanuts.build.ShaderUpgradeUi.before(this, g.titleId, new File(g.packDir), shaderInputs(g.titleId), true, () -> launchModShaders(g, gd, dump, pickPack))) return;
